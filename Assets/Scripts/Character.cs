@@ -10,6 +10,8 @@ public class Character : MonoBehaviour
 
     protected bool facingRight;
 
+    public bool Attack { get; set; }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public virtual void Start()
     {

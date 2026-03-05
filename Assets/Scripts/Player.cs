@@ -25,15 +25,13 @@ public class Player : Character
         base.Start();
 
         startPos = transform.position;
-
         playerRigidBody = GetComponent<Rigidbody2D>();
-        
     }
 
     // Update is called once per frame
     public override void Update()
     {
-        
+        HandleInput();
     }
 
     private void FixedUpdate()
@@ -47,7 +45,11 @@ public class Player : Character
 
     private void HandleMovement(float horizontal)
     {
-        playerRigidBody.linearVelocity = new Vector2(horizontal * movementSpeed, playerRigidBody.linearVelocity.y);
+        if (!Attack)
+        {
+            playerRigidBody.linearVelocity = new Vector2(horizontal * movementSpeed, playerRigidBody.linearVelocity.y);
+        }
+        charAnimator.SetFloat("Speed", Mathf.Abs(horizontal));
     }
 
     private void Flip(float horizontal)
@@ -59,6 +61,14 @@ public class Player : Character
         else if (horizontal < 0 && facingRight || horizontal > 0 && !facingRight)
         {
             base.ChangeDirection();
+        }
+    }
+
+    private void HandleInput()
+    {
+        if (Input.GetKeyDown(KeyCode.Mouse0))
+        {
+            charAnimator.SetTrigger("Attack");
         }
     }
 }
